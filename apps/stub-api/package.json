@@ -16,7 +16,7 @@
   "dependencies": {
     "@spelling-creator/api": "workspace:*",
     "@spelling-creator/core": "workspace:*",
-    "ws": "^8.21.3",
+    "ws": "^8.23.4",
     "yjs": "^13.6.32"
   },
   "devDependencies": {
