@@ -517,7 +517,7 @@ verify a regenerated one.
 ### Security overrides
 
 Most Dependabot security alerts here name a package nobody depends on directly:
-`undici` inside miniflare, `qs` inside the express that the MCP SDK pulls in,
+`fast-uri` inside ajv, `qs` inside the express that the MCP SDK pulls in,
 `tmp` under `external-editor`. Dependabot cannot open a PR for those, because the
 fix is not a range this repo controls.
 
@@ -527,8 +527,8 @@ range, and each one is annotated with the advisory it answers and the path it
 arrives by. Keep two rules when adding one:
 
 - **Stay inside the parent's major**, or find evidence the parent already works
-  with the newer version; the `sharp` and `esbuild` entries are justified by
-  current Cloudflare tooling shipping exactly those versions.
+  with the newer version; the `esbuild` entry is justified by current Cloudflare
+  tooling already asking for 0.28.
 - **Delete the entry once it is redundant.** An override outlives its advisory
   and then silently holds a package _back_. After a dependency bump, drop the
   entry, run `pnpm install`, and check whether the tree resolves to something

@@ -36,8 +36,6 @@ minimumReleaseAgeExclude:
 # advisory later, and would override direct dependants downwards: apps/mcp asks
 # for esbuild ^0.28.2, so an exact 0.28.1 would drag it below its own range.
 overrides:
-  # GHSA advisories on undici < 7.29.0, reached through miniflare/wrangler.
-  undici: "^7.29.0"
   # ws < 8.21.0 DoS, reached through miniflare/wrangler.
   ws: "^8.21.3"
   # qs < 6.16.0 prototype pollution, reached through express via the MCP SDK.
