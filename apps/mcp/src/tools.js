@@ -279,7 +279,7 @@ const blockSchema = z
   // Models reach for `exampleAnswer` on open questions out of habit; stripping it
   // silently would leave the model believing the lesson holds an answer it does
   // not, so it reaches validate.js instead and comes back as a specific error.
-  .passthrough()
+  .loose()
   .describe("A lesson content block.");
 
 // The lesson's sources, for create/update. Footnotes in text blocks cite them
@@ -455,7 +455,7 @@ const imageSearchOutputSchema = {
           })
           .optional(),
       })
-      .passthrough(),
+      .loose(),
   ),
   lessonId: z.string().optional(),
   placement: z

@@ -345,7 +345,7 @@ export function registerCollabTools(server, ctx) {
         "different section is off-standard would be worse than telling them about it.",
       inputSchema: {
         operations: z
-          .array(z.record(z.any()))
+          .array(z.record(z.string(), z.any()))
           .min(1)
           .describe(
             "patch_lesson's operations, applied in order (set_title, set_section_name, add_section, " +

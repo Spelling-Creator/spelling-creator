@@ -82,9 +82,11 @@ On the Worker side (`apps/api`):
   Durable Object refreshed on its own, the grant would be left holding a used
   token, the client's next refresh would kill the session, and the connector
   would stay "connected" while every tool call failed until the user
-  reconnected by hand. For the same reason `HubMcp` overrides `setName` (the
-  call every request reaches it through) to pick up the props of each new MCP
-  token, since `McpAgent` on its own only reads them when the object starts.
+  reconnected by hand. For the same reason `HubMcp` picks up the props of each new MCP
+  token as requests arrive, since `McpAgent` on its own only reads them when the
+  object starts. That lives in `src/lib/freshPropsAgent.js`, which overrides an
+  internal method of the SDK, so `freshPropsAgent.test.js` runs it through the
+  real handler to catch an `agents` update that renames the method.
   When the session can never refresh again (the grant has no refresh token,
   or Supabase answers with one of the codes `sessionHasEnded` in
   `src/auth.js` lists, such as `refresh_token_already_used`), the callback
@@ -153,10 +155,16 @@ is handled. Because the crash happens while Cloudflare evaluates the script's
 top-level scope, the _upload_ fails too, with error code 10021: the deploy never
 produces a broken version, it just refuses.
 
-This is patched via `pnpm patch` to fall back to the library's own safe default
+`agents` takes the MCP SDK packages as peer dependencies, so `apps/api` lists
+them itself. It asks for one exact version of `@modelcontextprotocol/sdk`, and
+`apps/mcp` builds the `McpServer` that `McpAgent` runs, so both manifests pin that
+same version. When you update `agents`, check its `peerDependencies` and move the
+two pins together.
+
+The crash is patched via `pnpm patch` to fall back to the library's own safe default
 instead of throwing; `pnpm install` applies it automatically.
 
-Three patches are needed, not one, because two of `agents`' other dependencies
+Three patches are needed, not one, because two of the MCP packages `agents` uses
 **inline** their own copy of `@cfworker/json-schema` into their published
 bundles. A `patchedDependencies` entry only rewrites the package pnpm installs,
 so it cannot reach a copy baked into someone else's `dist/`:
@@ -164,14 +172,14 @@ so it cannot reach a copy baked into someone else's `dist/`:
 | Patch                                               | Fixes                                           |
 | --------------------------------------------------- | ----------------------------------------------- |
 | `patches/@cfworker__json-schema@4.1.1.patch`        | the real package                                |
-| `patches/@modelcontextprotocol__client@2.0.0.patch` | its copy in `dist/cfWorkerProvider-*.{mjs,cjs}` |
-| `patches/@modelcontextprotocol__server@2.0.0.patch` | its copy in `dist/cfWorkerProvider-*.{mjs,cjs}` |
+| `patches/@modelcontextprotocol__client@2.6.0.patch` | its copy in `dist/cfWorkerProvider-*.{mjs,cjs}` |
+| `patches/@modelcontextprotocol__server@2.6.0.patch` | its copy in `dist/cfWorkerProvider-*.{mjs,cjs}` |
 
 All three are registered under `patchedDependencies` in `pnpm-workspace.yaml`.
 
 Two traps when this resurfaces after a dependency bump. First, the stack trace
 points at a path like
-`node_modules/.pnpm/@modelcontextprotocol+client@2.0.0/node_modules/node_modules/.pnpm/@cfworker+json-schema@4.1.1/…`
+`node_modules/.pnpm/@modelcontextprotocol+client@2.6.0/node_modules/node_modules/.pnpm/@cfworker+json-schema@4.1.1/…`
 that does not exist in your tree; it is a sourcemap path from the upstream
 package's own build machine, and it is what gives the inlining away. Second, the
 patched copies live in `.pnpm` directories carrying a `_patch_hash=` suffix, so

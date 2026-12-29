@@ -527,7 +527,7 @@ test("skipValidation saves a lesson the standard would reject", async () => {
   await server.close();
 });
 
-// Guards blockSchema's .passthrough(): zod strips unknown keys by default, which
+// Guards blockSchema's .loose(): zod strips unknown keys by default, which
 // would drop `exampleAnswer` before any handler saw it — the model would be told
 // nothing and would keep sending it.
 test("an unknown field on an open question survives the MCP round trip to validation", async () => {

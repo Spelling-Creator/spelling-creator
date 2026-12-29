@@ -10,6 +10,8 @@
 // relaying, admission, persistence).
 export { CollabRoom } from "./collab-room.js";
 export { PracticeRoom } from "./practice-room.js";
+// For lib/freshPropsAgent.test.js: a small stand-in for HubMcp.
+export { PropsProbe } from "./lib/freshPropsAgent.test-agent.js";
 
 export default {
   fetch() {

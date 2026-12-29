@@ -27,6 +27,7 @@ export default defineConfig({
         durableObjects: {
           COLLAB_ROOM: { className: "CollabRoom", useSQLite: true },
           PRACTICE_ROOM: { className: "PracticeRoom", useSQLite: true },
+          PROPS_PROBE: { className: "PropsProbe", useSQLite: true },
         },
         // A bucket and a namespace for the platform-adapter conformance suite
         // (src/platform/cloudflare.test.js) to run against. Deliberately not
