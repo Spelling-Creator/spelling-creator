@@ -23,7 +23,7 @@
     "@fedify/fedify": "^2.4.4",
     "@fedify/hono": "^2.4.4",
     "@fedify/vocab": "^2.4.4",
-    "@hono/node-server": "^2.1.1",
+    "@hono/node-server": "^2.2.0",
     "@jsquash/jpeg": "^1.6.0",
     "@jsquash/png": "^3.1.1",
     "@jsquash/webp": "^1.5.0",
@@ -32,10 +32,10 @@
     "agents": "^0.20.1",
     "altcha-lib": "^2.6.0",
     "glin-profanity": "^3.3.0",
-    "hono": "^4.13.2",
-    "parse5": "^8.0.1",
+    "hono": "^4.13.28",
+    "parse5": "^8.1.1",
     "temporal-polyfill": "^1.0.6",
-    "undici": "^8.12.3",
+    "undici": "^8.14.1",
     "yjs": "^13.6.32"
   },
   "devDependencies": {
