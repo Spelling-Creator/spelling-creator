@@ -316,8 +316,12 @@ the pool package widens that range.
 > suite stopped loading. `apps/api` now runs `@cloudflare/vitest-plugin` on
 > Vitest 5, with the pool options passed to its `cloudflareTest()` Vite plugin.
 > `isolatedStorage: false` went with it: the plugin no longer has a per-test
-> storage stack to turn off. `packages/core` and `apps/stub-api` are still on
-> Vitest 3, with nothing holding them there any more.
+> storage stack to turn off.
+
+> The split is over. The four workspaces that use Vitest (`packages/core`,
+> `apps/api`, `apps/stub-api` and `apps/web`) are all on 5.1, which accepts Vite
+> 8, so their tests and the app build now go through the same Vite. `apps/cli`
+> and `apps/mcp` use Node's own test runner.
 
 **`apps/docs` moved to VitePress**, which is what finally took Rspack out of the
 tree: it was the last Rspress-shaped thing left. The pages themselves needed
@@ -338,9 +342,8 @@ The version that settles it is Vite's. VitePress 1.6 pins **Vite 5**, so it woul
 have added a second Vite major to a repo that builds `apps/web` on **Vite 8**;
 VitePress 2 depends on Vite `^8.2.0` and **deduplicates onto the same install**.
 The docs site therefore adds no bundler and no extra Vite major: the goal the
-Rsbuild-to-Vite move above was chasing, finished. (`vite@7` is still in the tree,
-but from `agents` and the Vitest 3 that `packages/core` and `apps/stub-api`
-pin, nothing to do with the docs.)
+Rsbuild-to-Vite move above was chasing, finished. (Vitest 3 kept `vite@7` in the
+tree for a while after that. With every Vitest on 5.1, Vite 8 is the only one.)
 
 The alpha risk is bounded by what this app is: a static site rendered at build
 time, in CI, before anything deploys. A regression is a failed build on a pull

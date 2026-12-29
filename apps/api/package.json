@@ -42,9 +42,9 @@
     "yjs": "^13.6.32"
   },
   "devDependencies": {
-    "@cloudflare/vitest-plugin": "^1.4.9",
-    "vitest": "~5.0.5",
-    "wrangler": "^4.152.0"
+    "@cloudflare/vitest-plugin": "^1.13.2",
+    "vitest": "~5.1.2",
+    "wrangler": "^4.177.0"
   },
   "packageManager": "pnpm@12.16.1"
 }
