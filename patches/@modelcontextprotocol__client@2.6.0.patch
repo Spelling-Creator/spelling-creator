@@ -1,13 +1,13 @@
-diff --git a/dist/cfWorkerProvider-BwbPzsdI.cjs b/dist/cfWorkerProvider-BwbPzsdI.cjs
-index 1b7c17c14a9cc61524cc50a25bafe61a39657b3e..cb2d980bb8f3d61663b403e538500a9df773bfb5 100644
---- a/dist/cfWorkerProvider-BwbPzsdI.cjs
-+++ b/dist/cfWorkerProvider-BwbPzsdI.cjs
+diff --git a/dist/cfWorkerProvider-C4zuKsen.cjs b/dist/cfWorkerProvider-C4zuKsen.cjs
+index ef90493176f87095f928764f337919c512005e2e..9c8dacdcfdb307998769a32ecfa9f0c56480dea8 100644
+--- a/dist/cfWorkerProvider-C4zuKsen.cjs
++++ b/dist/cfWorkerProvider-C4zuKsen.cjs
 @@ -75,7 +75,20 @@ const ignoredKeyword = {
  	maxProperties: true,
  	minProperties: true
  };
 -let initialBaseURI = typeof self !== "undefined" && self.location && self.location.origin !== "null" ? new URL(self.location.origin + self.location.pathname + location.search) : new URL("https://github.com/cfworker");
-+// Patched (see /patches/@modelcontextprotocol__server@2.0.0.patch): this is an
++// Patched (see /patches/@modelcontextprotocol__client@2.6.0.patch): this is an
 +// inlined copy of @cfworker/json-schema, so the patch we already carry on that
 +// package can't reach it. workerd exposes a `self.location` whose fields don't
 +// always form a valid URL (e.g. under nodejs_compat), which threw here at
@@ -24,16 +24,16 @@ index 1b7c17c14a9cc61524cc50a25bafe61a39657b3e..cb2d980bb8f3d61663b403e538500a9d
  function dereference(schema, lookup = Object.create(null), baseURI = initialBaseURI, basePointer = "") {
  	if (schema && typeof schema === "object" && !Array.isArray(schema)) {
  		const id = schema.$id || schema.id;
-diff --git a/dist/cfWorkerProvider-p3WaZPqB.mjs b/dist/cfWorkerProvider-p3WaZPqB.mjs
-index 1dd0a689dd79ef07afa1eba8d775d3fb51317f30..f00a1e3080f489fe6870fcb79236f95ca78d4ed1 100644
---- a/dist/cfWorkerProvider-p3WaZPqB.mjs
-+++ b/dist/cfWorkerProvider-p3WaZPqB.mjs
+diff --git a/dist/cfWorkerProvider-C9qkmmhr.mjs b/dist/cfWorkerProvider-C9qkmmhr.mjs
+index 763087cda29f87106342a0d4b5f2cf84c858a8ac..1b9a99e98b4a858579d2d1336f99b0488d9a8171 100644
+--- a/dist/cfWorkerProvider-C9qkmmhr.mjs
++++ b/dist/cfWorkerProvider-C9qkmmhr.mjs
 @@ -75,7 +75,20 @@ const ignoredKeyword = {
  	maxProperties: true,
  	minProperties: true
  };
 -let initialBaseURI = typeof self !== "undefined" && self.location && self.location.origin !== "null" ? new URL(self.location.origin + self.location.pathname + location.search) : new URL("https://github.com/cfworker");
-+// Patched (see /patches/@modelcontextprotocol__server@2.0.0.patch): this is an
++// Patched (see /patches/@modelcontextprotocol__client@2.6.0.patch): this is an
 +// inlined copy of @cfworker/json-schema, so the patch we already carry on that
 +// package can't reach it. workerd exposes a `self.location` whose fields don't
 +// always form a valid URL (e.g. under nodejs_compat), which threw here at

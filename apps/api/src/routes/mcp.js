@@ -19,7 +19,6 @@ import {
   OAuthError,
   GrantType,
 } from "@cloudflare/workers-oauth-provider";
-import { McpAgent } from "agents/mcp";
 import {
   buildMcpServer,
   durableSessionStore,
@@ -29,6 +28,7 @@ import {
   refreshSupabaseSession,
   sessionHasEnded,
 } from "@spelling-creator/mcp/auth";
+import { FreshPropsMcpAgent } from "../lib/freshPropsAgent.js";
 import { installSelfFetch, serveSelfAt } from "../lib/selfFetch.js";
 import {
   handleAuthorize,
@@ -63,20 +63,12 @@ function accessTokenPropsOf(props) {
   return carried;
 }
 
-export class HubMcp extends McpAgent {
-  // McpAgent only reads props when this object starts, but one connection
-  // outlives many MCP access tokens, so a long-lived object would keep using
-  // the first one's Supabase token after it expired. Every request reaches the
-  // object through `setName` (McpAgent.serve looks it up by name), passing that
-  // request's props, so this is where the current ones are picked up.
-  async setName(name, props) {
-    if (
-      props &&
-      props.supabaseAccessToken !== this.props?.supabaseAccessToken
-    ) {
-      await this.updateProps(props);
-    }
-    return super.setName(name, props);
+export class HubMcp extends FreshPropsMcpAgent {
+  // One connection outlives many MCP access tokens, so each request's props are
+  // picked up as it arrives (lib/freshPropsAgent.js). They only matter, and are
+  // only stored again, when they carry a new Supabase token.
+  propsChanged(next, current) {
+    return next.supabaseAccessToken !== current?.supabaseAccessToken;
   }
 
   async init() {

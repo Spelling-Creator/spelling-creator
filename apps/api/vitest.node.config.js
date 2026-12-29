@@ -13,9 +13,9 @@
 // would notice it was broken until someone tried to upload an image to a
 // self-hosted instance.
 //
-// Two suites are deliberately excluded rather than made to work here: the
+// Some suites are deliberately excluded rather than made to work here: the
 // Cloudflare platform adapters, whose whole point is running against real R2 and
-// KV, and CollabRoom, which is a Durable Object. Both live in the Workers
+// KV, and the Durable Objects. They live in the Workers
 // project (vitest.workers.config.js), which is also where every suite listed
 // here runs a second time.
 
@@ -35,6 +35,7 @@ export default defineConfig({
       // Durable Objects; there is no Node equivalent to run them against.
       "src/collab-room.test.js",
       "src/practice-room.test.js",
+      "src/lib/freshPropsAgent.test.js",
     ],
   },
 });
