@@ -11,7 +11,7 @@
     "build": "vite build",
     "preview": "portless run --name preview.spelling-creator vite preview",
     "test": "vitest run --passWithNoTests",
-    "build:ssr": "vite build --ssr src/entry-server.jsx --outDir dist-ssr",
+    "build:ssr": "vite build --ssr src/entry-server.jsx --outDir dist-ssr --bypass-lock",
     "icons": "node scripts/icons.mjs"
   },
   "dependencies": {

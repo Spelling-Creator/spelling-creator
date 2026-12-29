@@ -243,6 +243,9 @@ pnpm run deploy     # runs the above, then the docs build, then the API's deploy
 ```
 
 `apps/web`'s `build` script is the client only and `build:ssr` is the server.
+Turborepo runs the two at the same time. Vite refuses to start a second build of
+the same project, without looking at where each one writes, so `build:ssr` passes
+`--bypass-lock`. The two write to different folders.
 In `turbo.json`, the API's `test` task depends on `build:ssr` and its `bundle`
 task on both, and `pnpm dev:api` and `pnpm run deploy` build both before
 starting wrangler (see [Turborepo](../getting-started.md#turborepo)). In the
