@@ -316,8 +316,10 @@ the pool package widens that range.
 > suite stopped loading. `apps/api` now runs `@cloudflare/vitest-plugin` on
 > Vitest 5, with the pool options passed to its `cloudflareTest()` Vite plugin.
 > `isolatedStorage: false` went with it: the plugin no longer has a per-test
-> storage stack to turn off. `packages/core` and `apps/stub-api` are still on
-> Vitest 3, with nothing holding them there any more.
+> storage stack to turn off.
+
+> The split is over. Every workspace is on Vitest 5.1, which accepts Vite 8, so
+> the tests and the app build now go through the same Vite.
 
 **`apps/docs` moved to VitePress**, which is what finally took Rspack out of the
 tree: it was the last Rspress-shaped thing left. The pages themselves needed
