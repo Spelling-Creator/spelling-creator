@@ -333,8 +333,8 @@ importers:
         version: 4.6.7
     devDependencies:
       '@anthropic-ai/mcpb':
-        specifier: ^1.1.0
-        version: 1.2.0(supports-color@10.2.2)
+        specifier: ^2.1.2
+        version: 2.1.2(supports-color@10.2.2)
       esbuild:
         specifier: ^0.28.1
         version: 0.28.2
@@ -570,8 +570,8 @@ packages:
     resolution: {integrity: sha512-fNdBOb3MgDz/1UCIoeY4wDuGbp+/3s5y6UrsyfMabECbh/CVycj7Er33JXqSxRwxrRKXcGE1Jipuq/1mODInsQ==}
     engines: {node: '>=11'}
 
-  '@anthropic-ai/mcpb@1.2.0':
-    resolution: {integrity: sha512-XYVCxQJsr4D4ZecEXVe9PvBpKj2T31KgEiT8K4thoi7krPFIQjXj4yOolAXP8hGSJHrW1Nf4odZES1kjLNDVkg==}
+  '@anthropic-ai/mcpb@2.1.2':
+    resolution: {integrity: sha512-goRbBC8ySo7SWb7tRzr+tL6FxDc4JPTRCdgfD2omba7freofvjq5rom1lBnYHZHo6Mizs1jAHJeN53aZbDoy8A==}
     hasBin: true
 
   '@apideck/better-ajv-errors@0.3.7':
@@ -6213,8 +6213,8 @@ packages:
     resolution: {integrity: sha512-eonl3sLUha+S1GzTPxychyhnUzKyeQkZ7jLjKrBagJgPla13F+uQ71HgpFefyHgqrjEbCPkDArxYsjY8/+gLKA==}
     engines: {node: '>= 0.4.0'}
 
-  node-forge@1.4.0:
-    resolution: {integrity: sha512-LarFH0+6VfriEhqMMcLX2F7SwSXeWwnEAJEsYm5QKWchiVYVvJyV9v7UDvUv+w5HO23ZpQTXDv/GxdDdMyOuoQ==}
+  node-forge@1.5.0:
+    resolution: {integrity: sha512-tgu4P1sZf7VLoFb6MYApMTG1R2wEItBN7GFtY180fgwO7ePGH7yIzRK97YsRiRJJZZTwEFOHnz+naCvz8DJgMQ==}
     engines: {node: '>= 6.13.0'}
 
   node-releases@2.0.53:
@@ -7620,14 +7620,14 @@ snapshots:
       js-yaml: 4.3.1
       section-matter: 1.0.0
 
-  '@anthropic-ai/mcpb@1.2.0(supports-color@10.2.2)':
+  '@anthropic-ai/mcpb@2.1.2(supports-color@10.2.2)':
     dependencies:
       '@inquirer/prompts': 6.0.1
       commander: 13.1.0
       fflate: 0.8.3
       galactus: 1.0.0(supports-color@10.2.2)
       ignore: 7.0.5
-      node-forge: 1.4.0
+      node-forge: 1.5.0
       pretty-bytes: 5.6.0
       zod: 3.25.76
       zod-to-json-schema: 3.25.2(zod@3.25.76)
@@ -7692,7 +7692,7 @@ snapshots:
       import-meta-resolve: 4.2.0
       json5: 2.2.3
       obug: 2.1.4
-      semver: 7.8.5
+      semver: 7.8.6
 
   '@babel/generator@7.29.7':
     dependencies:
@@ -7741,7 +7741,7 @@ snapshots:
       '@babel/helper-validator-option': 8.0.0
       browserslist: 4.28.8
       lru-cache: 11.5.2
-      semver: 7.8.5
+      semver: 7.8.6
 
   '@babel/helper-create-class-features-plugin@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
@@ -11002,7 +11002,7 @@ snapshots:
 
   '@types/mute-stream@0.0.4':
     dependencies:
-      '@types/node': 26.2.0
+      '@types/node': 22.19.19
 
   '@types/node@22.19.19':
     dependencies:
@@ -13067,7 +13067,7 @@ snapshots:
 
   netmask@2.1.1: {}
 
-  node-forge@1.4.0: {}
+  node-forge@1.5.0: {}
 
   node-releases@2.0.53: {}
 
